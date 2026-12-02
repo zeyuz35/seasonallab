@@ -1,6 +1,6 @@
 #' A Robust Version of \code{seas} that \emph{Always} Works (Experimental)
 #'
-#' \code{robust.seas} has exactly the same usage as \code{\link{seas}}, the main
+#' \code{robust.seas} has exactly the same usage as \code{\link[seasonal]{seas}}, the main
 #' function of seasonal, but will always work. If \code{seas} is failing,
 #' \code{robust.seas} tries an an alternative specification, and returns a
 #' message. \code{robust.seas} currently works with all 3000+ series of the M3
@@ -31,8 +31,10 @@
 #' \url{https://github.com/christophsax/seasonal/wiki/Breaking-Examples-(and-Possible-Solutions)}.
 #'
 #' @return returns an object of class \code{"seas"}.
-#' @seealso \code{\link{seas}} for the main function of seasonal.
-#' @param ... arguments passed on to \code{\link{seas}}.
+#' @seealso \code{\link[seasonal]{seas}} for the main function of seasonal.
+#' @param ... arguments passed on to \code{\link[seasonal]{seas}}.
+#' @importFrom seasonal seas
+#' @importFrom stats frequency tsp "tsp<-"
 #' @export
 #' @examples
 #' \dontrun{
@@ -77,9 +79,9 @@
 #' stopCluster(cl)
 #' }
 robust.seas <- function(...) {
-  rcl <- match.call(definition = seas)
+  rcl <- match.call(definition = seasonal::seas)
   cl <- as.list(rcl)
-  cl[[1]] <- as.name("seas")
+  cl[[1]] <- quote(seasonal::seas)
   cenv <- parent.frame()
 
   x <- eval(cl[["x"]], envir = cenv)

@@ -7,16 +7,16 @@
 robust.seas(...)
 }
 \arguments{
-\item{...}{arguments passed on to \code{\link{seas}}.}
+\item{...}{arguments passed on to \code{\link[seasonal]{seas}}.}
 }
 \value{
 returns an object of class \code{"seas"}.
 }
 \description{
-\code{robust.seas} has exactly the same usage as \code{\link{seas}}, the main 
-function of seasonal, but will always work. If \code{seas} is failing, 
-\code{robust.seas} tries an an alternative specification, and returns a 
-message. \code{robust.seas} currently works with all 3000+ series of the M3 
+\code{robust.seas} has exactly the same usage as \code{\link[seasonal]{seas}}, the main
+function of seasonal, but will always work. If \code{seas} is failing,
+\code{robust.seas} tries an an alternative specification, and returns a
+message. \code{robust.seas} currently works with all 3000+ series of the M3
 forecast competition.
 }
 \details{
@@ -46,8 +46,8 @@ If it still fails, it will return an error, along with the suggestion to post th
 }
 \examples{
 \dontrun{
- 
-x <- ts(1:40)  # an annual time series with an invalid start year
+
+x <- ts(1:40) # an annual time series with an invalid start year
 
 # not working
 seas(x)
@@ -61,20 +61,23 @@ robust.seas(x)
 # Original analysis by Peter Ellis
 # http://ellisp.github.io/blog/2015/12/21/m3-and-x13/
 
-library(Mcomp)     # IJF-M3 forecast competition data
-library(parallel)  # part of R base, but needs to be loaded
+library(Mcomp) # IJF-M3 forecast competition data
+library(parallel) # part of R base, but needs to be loaded
 
-# using cluster parallelization, which also works on Windows 
+# using cluster parallelization, which also works on Windows
 # (on Linux and Mac, you could simply use mclapply)
 
 # a) set up cluster
 cl <- makeCluster(detectCores())
 
 # b) load 'seasonal' and 'Mcomp' for each node
-clusterEvalQ(cl, {library(seasonal); library(Mcomp)})
+clusterEvalQ(cl, {
+  library(seasonal)
+  library(Mcomp)
+})
 
 # c) run in parallel (60 sec on an older Macbook Pro with 8 cores)
-ff <- function(e){
+ff <- function(e) {
   m <- robust.seas(e$x, forecast.save = "fct", forecast.maxlead = 18, seats = NULL)
   series(m, "forecast.forecasts")[, 1]
 }
@@ -82,10 +85,8 @@ lx13 <- parLapply(cl, M3, ff)
 
 # d) stop the cluster
 stopCluster(cl)
-
 }
 }
 \seealso{
-\code{\link{seas}} for the main function of seasonal.
+\code{\link[seasonal]{seas}} for the main function of seasonal.
 }
-

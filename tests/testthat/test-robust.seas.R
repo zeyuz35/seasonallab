@@ -76,3 +76,13 @@ test_that("fallback overrides user-supplied formal arguments", {
 test_that("non-ts input rethrows the seas error", {
  expect_error(robust.seas(rnorm(40)), "not a time series")
 })
+
+test_that("robust.seas works when seasonal is not attached in caller env", {
+ m <- suppressMessages(
+  eval(
+   quote(seasonallab::robust.seas(stats::ts(1:40))),
+   envir = new.env(parent = baseenv())
+  )
+ )
+ expect_s3_class(m, "seas")
+})
